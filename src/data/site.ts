@@ -15,7 +15,7 @@ export const site = {
     github: 'https://github.com/FaustoBlume',
     // Si creás un formulario en Formspree (o un webhook de N8N), pegá la URL acá.
     // Si queda vacío, el formulario abre el mail del visitante con el mensaje armado.
-    formEndpoint: '',
+    formEndpoint: 'https://formspree.io/f/xjyrlwld',
   },
 };
 

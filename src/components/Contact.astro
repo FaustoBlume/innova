@@ -68,27 +68,67 @@ const field =
         <label for="message" class="mb-1 block text-sm text-muted">Mensaje</label>
         <textarea id="message" name="mensaje" rows="4" required class={field}></textarea>
       </div>
+      <!-- Asunto del mail que manda Formspree y campo trampa contra spam -->
+      <input type="hidden" name="_subject" value="Nueva consulta desde la web de Innova" />
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
       <button
         type="submit"
-        class="w-full rounded-full bg-brand px-6 py-3 font-semibold text-ink transition hover:bg-white"
+        class="w-full rounded-full bg-brand px-6 py-3 font-semibold text-ink transition hover:bg-white disabled:opacity-60"
       >
         Enviar consulta
       </button>
+      <p id="form-status" class="hidden text-center text-sm" role="status"></p>
     </form>
   </div>
 </section>
 
 <script>
-  // Sin endpoint configurado, el formulario abre el cliente de mail con el mensaje armado.
+  // Con endpoint (Formspree), envía sin salir de la página y muestra el resultado.
+  // Sin endpoint, abre el cliente de mail del visitante con el mensaje armado.
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    if (form.getAttribute('action')) return;
+  const status = document.getElementById('form-status');
+  const button = form?.querySelector('button[type=submit]') as HTMLButtonElement | null;
+
+  function show(msg: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = `text-center text-sm ${ok ? 'text-brand' : 'text-red-400'}`;
+  }
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const subject = encodeURIComponent(`Consulta: ${d.get('servicio')}`);
-    const body = encodeURIComponent(
-      `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje')}`
-    );
-    window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+    const action = form.getAttribute('action');
+
+    if (!action) {
+      const subject = encodeURIComponent(`Consulta: ${d.get('servicio')}`);
+      const body = encodeURIComponent(
+        `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje')}`
+      );
+      window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Enviando…';
+    }
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        body: d,
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      show('¡Gracias! Recibí tu consulta y te respondo a la brevedad.', true);
+    } catch {
+      show(`No se pudo enviar. Escribime a ${form.dataset.email} o por WhatsApp.`, false);
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Enviar consulta';
+      }
+    }
   });
 </script>
