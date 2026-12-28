@@ -3,16 +3,16 @@
 
 export const site = {
   brand: 'Innova',
-  owner: 'Tu Nombre', // TODO: tu nombre
+  owner: 'Fausto Blume',
   tagline: 'Software, datos y automatización a medida',
   description:
     'Desarrollo aplicaciones web, de escritorio y móviles, analizo datos, automatizo procesos con N8N y UiPath, configuro redes en Linux y construyo sistemas completos para tu negocio.',
-  location: 'Argentina · Trabajo remoto', // TODO
+  location: 'Rosario, Santa Fe · Argentina · Trabajo remoto',
   contact: {
-    email: 'hola@tudominio.com', // TODO
-    whatsapp: '5491100000000', // TODO: número con código de país, sin + ni espacios
-    linkedin: 'https://www.linkedin.com/in/tu-usuario', // TODO
-    github: 'https://github.com/tu-usuario', // TODO
+    email: 'dia.blume.fausto@gmail.com',
+    whatsapp: '5493364520700', // con código de país, sin + ni espacios
+    linkedin: 'https://www.linkedin.com/in/fausto-galo-blume',
+    github: 'https://github.com/FaustoBlume',
     // Si creás un formulario en Formspree (o un webhook de N8N), pegá la URL acá.
     // Si queda vacío, el formulario abre el mail del visitante con el mensaje armado.
     formEndpoint: '',
