@@ -6,7 +6,7 @@ export const site = {
   owner: 'Fausto Blume',
   tagline: 'Software, datos y automatización a medida',
   description:
-    'Desarrollo aplicaciones web, de escritorio y móviles, analizo datos, automatizo procesos con N8N y UiPath, configuro redes en Linux y construyo sistemas completos para tu negocio.',
+    'Desarrollo aplicaciones web, de escritorio y móviles, análisis de datos, automatizaciones de procesos con N8N y UiPath, configuración de redes en Linux y construcción de sistemas completos para tu negocio.',
   location: 'Rosario, Santa Fe · Argentina · Trabajo remoto',
   contact: {
     email: 'dia.blume.fausto@gmail.com',
