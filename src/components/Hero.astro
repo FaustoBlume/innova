@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand/25 to-brand-2/25 blur-3xl"
+  ></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+    <p class="mb-4 inline-block rounded-full border border-line bg-panel px-4 py-1 text-sm text-muted">
+      {site.location}
+    </p>
+    <h1 class="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+      Llevo tu negocio al siguiente nivel con{' '}
+      <span class="text-gradient">tecnología a medida</span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">{site.description}</p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href="#contacto"
+        class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-ink transition hover:bg-white"
+      >
+        Pedí tu presupuesto <Icon name="arrow" class="size-5" />
+      </a>
+      <a
+        href="#servicios"
+        class="rounded-full border border-line px-6 py-3 font-semibold transition hover:border-brand hover:text-brand"
+      >
+        Ver servicios
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line/60">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:px-6">
+    <p>© {year} {site.brand} · {site.owner}</p>
+    <div class="flex gap-6">
+      <a href={site.contact.linkedin} target="_blank" rel="noopener" class="hover:text-white">LinkedIn</a>
+      <a href={site.contact.github} target="_blank" rel="noopener" class="hover:text-white">GitHub</a>
+      <a href={`mailto:${site.contact.email}`} class="hover:text-white">Email</a>
+    </div>
+  </div>
+</footer>

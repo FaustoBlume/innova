@@ -1,0 +1,94 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+
+const { email, whatsapp, formEndpoint } = site.contact;
+const waText = encodeURIComponent('Hola, vi tu web Innova y quiero hacer una consulta.');
+const field =
+  'w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm outline-none transition focus:border-brand';
+---
+
+<section id="contacto" class="scroll-mt-20 mx-auto max-w-6xl px-4 py-24 sm:px-6">
+  <div class="grid gap-12 md:grid-cols-2">
+    <div>
+      <SectionTitle
+        eyebrow="Contacto"
+        title="¿Hablamos de tu proyecto?"
+        text="Contame qué necesitás y te respondo con una propuesta. La primera consulta es sin cargo."
+      />
+      <div class="space-y-4">
+        <a
+          href={`https://wa.me/${whatsapp}?text=${waText}`}
+          target="_blank"
+          rel="noopener"
+          class="flex items-center gap-4 rounded-2xl border border-line bg-panel p-5 transition hover:border-brand"
+        >
+          <span class="rounded-xl bg-brand/10 p-3 text-brand"><Icon name="chat" /></span>
+          <span><span class="block font-semibold">WhatsApp</span><span class="text-sm text-muted">Respuesta rápida</span></span>
+        </a>
+        <a
+          href={`mailto:${email}`}
+          class="flex items-center gap-4 rounded-2xl border border-line bg-panel p-5 transition hover:border-brand"
+        >
+          <span class="rounded-xl bg-brand/10 p-3 text-brand"><Icon name="mail" /></span>
+          <span><span class="block font-semibold">Email</span><span class="text-sm text-muted">{email}</span></span>
+        </a>
+      </div>
+    </div>
+
+    <form
+      id="contact-form"
+      action={formEndpoint || undefined}
+      method="POST"
+      data-email={email}
+      class="space-y-4 rounded-2xl border border-line bg-panel p-6 sm:p-8"
+    >
+      <div>
+        <label for="name" class="mb-1 block text-sm text-muted">Nombre</label>
+        <input id="name" name="nombre" required class={field} />
+      </div>
+      <div>
+        <label for="email" class="mb-1 block text-sm text-muted">Email</label>
+        <input id="email" name="email" type="email" required class={field} />
+      </div>
+      <div>
+        <label for="service" class="mb-1 block text-sm text-muted">Servicio</label>
+        <select id="service" name="servicio" class={field}>
+          <option>Aplicación web o de escritorio</option>
+          <option>App móvil</option>
+          <option>Análisis de datos</option>
+          <option>Automatización (N8N / UiPath)</option>
+          <option>Redes y servidores Linux</option>
+          <option>Sistema completo</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div>
+        <label for="message" class="mb-1 block text-sm text-muted">Mensaje</label>
+        <textarea id="message" name="mensaje" rows="4" required class={field}></textarea>
+      </div>
+      <button
+        type="submit"
+        class="w-full rounded-full bg-brand px-6 py-3 font-semibold text-ink transition hover:bg-white"
+      >
+        Enviar consulta
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Sin endpoint configurado, el formulario abre el cliente de mail con el mensaje armado.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    if (form.getAttribute('action')) return;
+    e.preventDefault();
+    const d = new FormData(form);
+    const subject = encodeURIComponent(`Consulta: ${d.get('servicio')}`);
+    const body = encodeURIComponent(
+      `Nombre: ${d.get('nombre')}\nEmail: ${d.get('email')}\n\n${d.get('mensaje')}`
+    );
+    window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+  });
+</script>

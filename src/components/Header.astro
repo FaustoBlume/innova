@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#proceso', label: 'Cómo trabajo' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line/60 bg-ink/80 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <a href="#" class="text-xl font-extrabold tracking-tight">
+      <span class="text-gradient">{site.brand}</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 text-sm text-muted md:flex">
+      {links.map((l) => <li><a href={l.href} class="transition hover:text-white">{l.label}</a></li>)}
+    </ul>
+
+    <a
+      href="#contacto"
+      class="hidden rounded-full bg-brand px-5 py-2 text-sm font-semibold text-ink transition hover:bg-white md:inline-block"
+    >
+      Contacto
+    </a>
+
+    <button id="menu-btn" class="text-muted md:hidden" aria-label="Abrir menú" aria-expanded="false">
+      <Icon name="menu" />
+    </button>
+  </nav>
+
+  <ul id="menu" class="hidden space-y-1 border-t border-line/60 px-4 pb-4 pt-2 md:hidden">
+    {links.map((l) => <li><a href={l.href} class="block py-2 text-muted hover:text-white">{l.label}</a></li>)}
+    <li><a href="#contacto" class="block py-2 font-semibold text-brand">Contacto</a></li>
+  </ul>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => menu.classList.add('hidden'))
+  );
+</script>

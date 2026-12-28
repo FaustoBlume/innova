@@ -1,0 +1,28 @@
+---
+import { site, technologies } from '../data/site';
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section id="sobre-mi" class="scroll-mt-20 border-y border-line/60 bg-panel/40">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-2 md:items-center">
+    <div>
+      <SectionTitle eyebrow="Sobre mí" title={`Hola, soy ${site.owner}`} />
+      <!-- TODO: contá tu historia, experiencia y qué te diferencia -->
+      <p class="text-muted leading-relaxed">
+        Soy desarrollador y analista con experiencia en software, datos, automatización e infraestructura.
+        Me gusta entender cómo funciona cada negocio para construir soluciones prácticas que ahorren tiempo
+        y dinero.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        Trabajo de forma cercana con cada cliente, con comunicación clara y entregas por etapas.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-line bg-ink p-8">
+      <h3 class="mb-5 font-semibold">Tecnologías que uso</h3>
+      <ul class="flex flex-wrap gap-3">
+        {technologies.map((t) => <li class="rounded-lg border border-line bg-panel px-4 py-2 text-sm">{t}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

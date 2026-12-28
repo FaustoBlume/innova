@@ -1,0 +1,32 @@
+---
+import { services } from '../data/site';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section id="servicios" class="scroll-mt-20 mx-auto max-w-6xl px-4 py-24 sm:px-6">
+  <SectionTitle
+    eyebrow="Servicios"
+    title="Soluciones para cada necesidad"
+    text="Desde una pequeña herramienta hasta un sistema completo: elegí lo que necesitás o combinemos varios servicios."
+  />
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      services.map((s) => (
+        <article class="group rounded-2xl border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-brand/60">
+          <div class="mb-5 inline-flex rounded-xl bg-brand/10 p-3 text-brand">
+            <Icon name={s.icon} />
+          </div>
+          <h3 class="text-lg font-semibold">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {s.tags.map((t) => (
+              <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{t}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
