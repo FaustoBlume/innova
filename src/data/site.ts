@@ -1,6 +1,10 @@
 // Todo el contenido editable del sitio vive acá.
 // Cambiá los textos marcados con "TODO" por tus datos reales.
 
+import type { ImageMetadata } from 'astro';
+import fastmatchImg from '../assets/proyectos/fastmatch.png';
+import buscadorImg from '../assets/proyectos/buscador.png';
+
 export const site = {
   brand: 'Innova',
   owner: 'Fausto Blume',
@@ -58,24 +62,54 @@ export const services = [
   },
 ];
 
-export const projects = [
+type Project = {
+  title: string;
+  kind: string;
+  text: string;
+  features: string[];
+  tags: string[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+  link?: string;
+  linkLabel?: string;
+};
+
+export const projects: Project[] = [
   {
     title: 'FastMatch',
-    text: 'Sistema de reservas de canchas de fútbol: turnos online, panel de administración, avisos por correo y copias de seguridad.',
-    tags: ['Node.js', 'Express', 'Sistema completo'],
-    link: '', // TODO: link a la demo o al repo
+    kind: 'Sistema completo',
+    text: 'Plataforma de reservas de canchas de fútbol 5, 7 y 11. Los jugadores reservan en dos minutos y se suman a partidos donde falta gente; el complejo administra todo desde su propio panel.',
+    features: [
+      'Reservas online, lista de espera y partidos abiertos',
+      'Panel del complejo: canchas, horarios, turnos fijos y estadísticas',
+      'App instalable en el celular, avisos por mail y copias de seguridad automáticas',
+    ],
+    tags: ['Node.js', 'Express', 'SQLite', 'PWA'],
+    image: fastmatchImg,
+    imageAlt: 'Pantalla de inicio de FastMatch: "Tu próximo partido empieza acá"',
+    link: '', // TODO: link a la demo cuando esté publicada
   },
   {
     title: 'Buscador de departamentos',
-    text: 'Herramienta que reúne y filtra avisos de alquiler para encontrar opciones más rápido.', // TODO: ajustá la descripción
-    tags: ['Automatización', 'Datos'],
-    link: '',
+    kind: 'Automatización y datos',
+    text: 'Recolecta automáticamente los avisos de venta de 8 portales e inmobiliarias, une los duplicados y arma un ranking con puntaje según precio por m², rentabilidad estimada, zona y características.',
+    features: [
+      '292 avisos analizados de Mercado Libre, Argenprop e inmobiliarias locales',
+      'Rentabilidad estimada con alquileres reales y el dólar del día',
+      'Ranking interactivo en el navegador y exportación a Excel',
+    ],
+    tags: ['Python', 'Web scraping', 'Análisis de datos'],
+    image: buscadorImg,
+    imageAlt: 'Ranking de departamentos con puntaje, precio por m² y rentabilidad',
   },
   {
     title: 'Tu próximo proyecto',
-    text: '¿Tenés una idea o un proceso que te quita tiempo? Contame y lo convertimos en una solución.',
-    tags: ['Consultá sin compromiso'],
+    kind: 'Consultá sin compromiso',
+    text: '¿Tenés una idea o un proceso que te quita tiempo? Contame y lo convertimos en una solución a medida.',
+    features: [],
+    tags: [],
     link: '#contacto',
+    linkLabel: 'Contame tu idea',
   },
 ];
 
