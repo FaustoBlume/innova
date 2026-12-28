@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  Fuente de la imagen de vista previa (public/og-image.png, 1200x630).
+  Para regenerarla:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --window-size=1200,630 --screenshot=public/og-image.png design/og-image.html
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    background: #0b1020;
+    color: #e6ebf7;
+    position: relative;
+    padding: 72px 80px;
+  }
+  .glow {
+    position: absolute; top: -260px; left: 200px; width: 900px; height: 520px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, rgba(34,211,238,.35), rgba(129,140,248,.35));
+    filter: blur(90px);
+  }
+  .grad {
+    background: linear-gradient(90deg, #22d3ee, #818cf8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .content { position: relative; height: 100%; display: flex; flex-direction: column; }
+  .brand { font-size: 44px; font-weight: 800; letter-spacing: -1px; }
+  h1 { margin-top: 56px; font-size: 68px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; max-width: 980px; }
+  .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 14px; }
+  .tag {
+    font-size: 24px; font-weight: 500; color: #c9d2ea;
+    border: 2px solid #24304f; background: #121a30; border-radius: 999px; padding: 10px 22px;
+  }
+  .footer { margin-top: 28px; display: flex; justify-content: space-between; font-size: 26px; color: #9aa6c4; }
+  .footer b { color: #e6ebf7; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="content">
+    <div class="brand grad">Innova</div>
+    <h1>Software, datos y automatización <span class="grad">a medida</span></h1>
+    <div class="tags">
+      <span class="tag">Apps web, escritorio y móviles</span>
+      <span class="tag">Análisis de datos</span>
+      <span class="tag">N8N · UiPath</span>
+      <span class="tag">Redes Linux</span>
+      <span class="tag">Sistemas completos</span>
+    </div>
+    <div class="footer"><span><b>Fausto Blume</b> · Ingeniero en Sistemas</span><span>Rosario, Argentina</span></div>
+  </div>
+</body>
+</html>
